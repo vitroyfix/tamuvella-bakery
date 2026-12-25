@@ -1,14 +1,21 @@
 import { useState, type FormEvent } from 'react';
 import {
+  AlertTriangle,
   CheckCircle2,
+  ClipboardCheck,
   CreditCard,
   Lock,
+  ShieldCheck,
   Smartphone,
   Store,
   Truck,
   X,
 } from 'lucide-react';
-import { PICKUP_SLOTS } from '../data/menu';
+import {
+  CHECKOUT_ALLERGY_OPTIONS,
+  KITCHEN_PREP_CHECKLIST,
+  PICKUP_SLOTS,
+} from '../data/menu';
 import { calculateTotals, createOrder } from '../services/orders';
 import type {
   CartItem,
@@ -44,6 +51,10 @@ export function CheckoutModal({
     user ? [user.address, user.city].filter(Boolean).join(', ') : ''
   );
   const [giftNote, setGiftNote] = useState('');
+  const [allergyAlerts, setAllergyAlerts] = useState<string[]>([]);
+  const [kitchenChecklist, setKitchenChecklist] = useState<string[]>([
+    'Include paper napkins & wooden cutlery',
+  ]);
   const [promoInput, setPromoInput] = useState('');
   const [appliedPromo, setAppliedPromo] = useState('');
   const [promoFeedback, setPromoFeedback] = useState<string | null>(null);
@@ -59,6 +70,20 @@ export function CheckoutModal({
   if (!isOpen) return null;
 
   const totals = calculateTotals(items, fulfillment, appliedPromo, tip);
+
+  const boxAllergens = Array.from(
+    new Set(items.flatMap((entry) => entry.product.allergens))
+  );
+
+  const toggleItem = (
+    list: string[],
+    setter: (next: string[]) => void,
+    value: string
+  ) => {
+    setter(
+      list.includes(value) ? list.filter((x) => x !== value) : [...list, value]
+    );
+  };
 
   const effectiveName = customerName || user?.name || '';
   const effectiveEmail = customerEmail || user?.email || '';
@@ -82,7 +107,7 @@ export function CheckoutModal({
     setError(null);
 
     if (!effectiveName.trim() || !effectiveEmail.trim()) {
-      setError('Enter your name and email so we can confirm your bakehouse order.');
+      setError('Enter your name and email so we can confirm your order.');
       return;
     }
     if (fulfillment === 'delivery' && !effectiveAddress.trim()) {
@@ -116,6 +141,8 @@ export function CheckoutModal({
       pickupSlot,
       deliveryAddress: effectiveAddress,
       giftNote,
+      allergyAlerts,
+      kitchenChecklist,
       promoCode: appliedPromo || undefined,
       tip,
       paymentMethod,
@@ -134,7 +161,7 @@ export function CheckoutModal({
 
   return (
     <div
-      className="backdrop backdrop-center"
+      className="backdrop backdrop-center checkout-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label="Tamuvella Bakery Checkout"
@@ -142,22 +169,37 @@ export function CheckoutModal({
         if (e.target === e.currentTarget) handleCloseAll();
       }}
     >
-      <div className="modal-panel modal-panel-wide">
+      <div className="modal-panel modal-panel-wide checkout-modal-panel">
         <div className="panel-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0 }}>
             <img
               src="/logo.svg"
               alt="Tamuvella Bakery"
-              style={{ width: 38, height: 38, borderRadius: 9, border: '1px solid var(--line)' }}
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 9,
+                border: '1px solid var(--line)',
+                flexShrink: 0,
+              }}
             />
-            <div>
+            <div style={{ minWidth: 0 }}>
               <h2 className="panel-title">
-                {completedOrder ? 'Order Confirmed' : 'Bakehouse Checkout'}
+                {completedOrder ? 'Order Confirmed' : 'Bakery & Kitchen Checkout'}
               </h2>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--cocoa)' }}>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: '0.8rem',
+                  color: 'var(--cocoa)',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
                 {completedOrder
                   ? `Receipt ${completedOrder.id} saved`
-                  : 'Warm counter pickup or neighborhood delivery'}
+                  : 'Pickup, delivery, allergens & kitchen checklist'}
               </p>
             </div>
           </div>
@@ -166,7 +208,7 @@ export function CheckoutModal({
           </button>
         </div>
 
-        <div className="panel-body">
+        <div className="panel-body checkout-panel-body">
           {completedOrder ? (
             <div className="receipt-box">
               <div className="receipt-badge">
@@ -175,16 +217,16 @@ export function CheckoutModal({
               <h3
                 style={{
                   fontFamily: 'var(--font-display)',
-                  fontSize: '1.85rem',
+                  fontSize: '1.65rem',
                   color: 'var(--espresso)',
                   margin: '0 0 0.45rem',
                 }}
               >
-                Your pastry box is in the oven queue
+                Your order is being prepared
               </h3>
-              <p style={{ color: 'var(--cocoa)', margin: '0 0 1rem' }}>
+              <p style={{ color: 'var(--cocoa)', margin: '0 0 1rem', fontSize: '0.94rem' }}>
                 Thank you, <strong>{completedOrder.customerName}</strong>. Order{' '}
-                <strong>{completedOrder.id}</strong> has been confirmed for{' '}
+                <strong>{completedOrder.id}</strong> is confirmed for{' '}
                 {completedOrder.fulfillment === 'pickup'
                   ? `counter pickup (${completedOrder.pickupSlot})`
                   : `delivery to ${completedOrder.deliveryAddress}`}
@@ -200,9 +242,21 @@ export function CheckoutModal({
                   <span>Payment</span>
                   <span>{completedOrder.paymentSummary}</span>
                 </div>
+                {completedOrder.allergyAlerts && completedOrder.allergyAlerts.length > 0 && (
+                  <div className="receipt-alert-box">
+                    <strong>Allergy alerts sent to kitchen:</strong>{' '}
+                    {completedOrder.allergyAlerts.join(' · ')}
+                  </div>
+                )}
+                {completedOrder.kitchenChecklist && completedOrder.kitchenChecklist.length > 0 && (
+                  <div className="receipt-prep-box">
+                    <strong>Kitchen prep checklist:</strong>{' '}
+                    {completedOrder.kitchenChecklist.join(' · ')}
+                  </div>
+                )}
                 {completedOrder.giftNote && (
                   <div className="summary-line">
-                    <span>Box note</span>
+                    <span>Notes</span>
                     <span>&ldquo;{completedOrder.giftNote}&rdquo;</span>
                   </div>
                 )}
@@ -229,7 +283,7 @@ export function CheckoutModal({
                 )}
                 {completedOrder.tip > 0 && (
                   <div className="summary-line">
-                    <span>Bakers&apos; tip</span>
+                    <span>Kitchen &amp; bakers&apos; tip</span>
                     <span>${completedOrder.tip.toFixed(2)}</span>
                   </div>
                 )}
@@ -244,13 +298,13 @@ export function CheckoutModal({
                 )}
               </div>
 
-              <button type="button" className="btn btn-primary btn-lg" onClick={handleCloseAll}>
+              <button type="button" className="btn btn-primary btn-lg btn-full" onClick={handleCloseAll}>
                 Back to Tamuvella Bakery
               </button>
             </div>
           ) : (
-            <form className="checkout-grid" onSubmit={handlePlaceOrder}>
-              <div>
+            <form id="tamuvella-checkout-form" className="checkout-grid" onSubmit={handlePlaceOrder}>
+              <div className="checkout-main-col">
                 {!user && (
                   <div
                     className="checkout-block"
@@ -260,16 +314,16 @@ export function CheckoutModal({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      gap: '1rem',
+                      gap: '0.75rem',
                       flexWrap: 'wrap',
                     }}
                   >
-                    <div>
-                      <strong style={{ color: 'var(--espresso)', display: 'block' }}>
+                    <div style={{ minWidth: 0 }}>
+                      <strong style={{ color: 'var(--espresso)', display: 'block', fontSize: '0.92rem' }}>
                         Have a Tamuvella account?
                       </strong>
-                      <span style={{ fontSize: '0.85rem', color: 'var(--cocoa)' }}>
-                        Sign in to prefill your details and earn +{totals.pointsEarned} Crumb Points.
+                      <span style={{ fontSize: '0.82rem', color: 'var(--cocoa)' }}>
+                        Sign in to prefill details &amp; earn +{totals.pointsEarned} Crumb Points.
                       </span>
                     </div>
                     <button
@@ -293,8 +347,8 @@ export function CheckoutModal({
                       onClick={() => setFulfillment('pickup')}
                     >
                       <Store size={18} color="var(--caramel)" />
-                      <strong>Bakehouse Pickup</strong>
-                      <span>Free · Express warm counter</span>
+                      <strong>Counter Pickup</strong>
+                      <span>Free · Express window</span>
                     </button>
 
                     <button
@@ -303,14 +357,14 @@ export function CheckoutModal({
                       onClick={() => setFulfillment('delivery')}
                     >
                       <Truck size={18} color="var(--caramel)" />
-                      <strong>Local Courier Delivery</strong>
+                      <strong>Local Delivery</strong>
                       <span>{totals.subtotal >= 35 ? 'Free over $35' : '$4.50 · 35–45 mins'}</span>
                     </button>
                   </div>
 
                   {fulfillment === 'pickup' ? (
                     <div className="field">
-                      <label htmlFor="pickup-slot">Preferred oven pull window</label>
+                      <label htmlFor="pickup-slot">Preferred pickup window</label>
                       <select
                         id="pickup-slot"
                         className="select"
@@ -340,7 +394,75 @@ export function CheckoutModal({
                 </div>
 
                 <div className="checkout-block">
-                  <h3>2. Contact &amp; Box Label</h3>
+                  <h3>2. Allergens &amp; Kitchen Checklist</h3>
+
+                  <div className={`allergen-summary-banner ${boxAllergens.length === 0 ? 'is-safe' : ''}`}>
+                    {boxAllergens.length === 0 ? (
+                      <>
+                        <ShieldCheck size={16} />
+                        <span>All items in your order are free of the top-6 allergens.</span>
+                      </>
+                    ) : (
+                      <>
+                        <AlertTriangle size={16} />
+                        <span>
+                          <strong>Items in your box contain:</strong> {boxAllergens.join(', ')}
+                        </span>
+                      </>
+                    )}
+                  </div>
+
+                  <p className="checklist-subhead">Flag any allergies for our kitchen:</p>
+                  <div className="checklist-grid">
+                    {CHECKOUT_ALLERGY_OPTIONS.map((option) => {
+                      const checked = allergyAlerts.includes(option);
+                      return (
+                        <label
+                          key={option}
+                          className={`checklist-pill ${checked ? 'is-checked is-allergy' : ''}`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleItem(allergyAlerts, setAllergyAlerts, option)}
+                          />
+                          <span>{option}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+
+                  <p className="checklist-subhead" style={{ marginTop: '0.95rem' }}>
+                    <ClipboardCheck
+                      size={14}
+                      style={{ display: 'inline', verticalAlign: '-2px', marginRight: '0.3rem' }}
+                    />
+                    Kitchen &amp; packing requests:
+                  </p>
+                  <div className="checklist-grid">
+                    {KITCHEN_PREP_CHECKLIST.map((option) => {
+                      const checked = kitchenChecklist.includes(option);
+                      return (
+                        <label
+                          key={option}
+                          className={`checklist-pill ${checked ? 'is-checked' : ''}`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() =>
+                              toggleItem(kitchenChecklist, setKitchenChecklist, option)
+                            }
+                          />
+                          <span>{option}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="checkout-block">
+                  <h3>3. Contact &amp; Box Label</h3>
                   <div className="form-grid">
                     <div className="form-row-2">
                       <div className="field">
@@ -349,7 +471,7 @@ export function CheckoutModal({
                           id="co-name"
                           className="input"
                           required
-                          placeholder="Name on the pastry box"
+                          placeholder="Name on the order"
                           value={effectiveName}
                           onChange={(e) => setCustomerName(e.target.value)}
                         />
@@ -381,12 +503,12 @@ export function CheckoutModal({
                     </div>
 
                     <div className="field">
-                      <label htmlFor="co-note">Handwritten box note (optional)</label>
+                      <label htmlFor="co-note">Extra allergy or cake-writing note (optional)</label>
                       <textarea
                         id="co-note"
                         className="textarea"
                         rows={2}
-                        placeholder="e.g. Happy birthday! Slice the sourdough thick please."
+                        placeholder="e.g. Write 'Happy Birthday Sam' on cake, keep juices extra cold."
                         value={giftNote}
                         onChange={(e) => setGiftNote(e.target.value)}
                       />
@@ -395,8 +517,8 @@ export function CheckoutModal({
                 </div>
 
                 <div className="checkout-block">
-                  <h3>3. Payment Method</h3>
-                  <div className="choice-grid choice-grid-3">
+                  <h3>4. Payment Method</h3>
+                  <div className="choice-grid choice-grid-3 payment-choice-grid">
                     <button
                       type="button"
                       className={`choice-card ${paymentMethod === 'card' ? 'is-selected' : ''}`}
@@ -404,7 +526,7 @@ export function CheckoutModal({
                     >
                       <CreditCard size={17} color="var(--caramel)" />
                       <strong>Card</strong>
-                      <span>Visa / Mastercard</span>
+                      <span>Visa / Master</span>
                     </button>
                     <button
                       type="button"
@@ -413,7 +535,7 @@ export function CheckoutModal({
                     >
                       <Smartphone size={17} color="var(--caramel)" />
                       <strong>M-Pesa</strong>
-                      <span>Instant mobile pay</span>
+                      <span>Mobile pay</span>
                     </button>
                     <button
                       type="button"
@@ -421,7 +543,7 @@ export function CheckoutModal({
                       onClick={() => setPaymentMethod('apple_pay')}
                     >
                       <Lock size={17} color="var(--caramel)" />
-                      <strong>Express Pay</strong>
+                      <strong>Express</strong>
                       <span>One-tap wallet</span>
                     </button>
                   </div>
@@ -437,7 +559,7 @@ export function CheckoutModal({
                           onChange={(e) => setCardNumber(e.target.value)}
                         />
                       </div>
-                      <div className="form-row-2">
+                      <div className="form-row-2 card-meta-row">
                         <div className="field">
                           <label htmlFor="card-exp">Expiry</label>
                           <input
@@ -484,21 +606,23 @@ export function CheckoutModal({
                 <h3
                   style={{
                     fontFamily: 'var(--font-display)',
-                    fontSize: '1.22rem',
+                    fontSize: '1.18rem',
                     color: 'var(--espresso)',
-                    margin: '0 0 0.9rem',
+                    margin: '0 0 0.8rem',
                   }}
                 >
                   Order Summary ({items.reduce((s, i) => s + i.quantity, 0)} items)
                 </h3>
 
-                <div style={{ marginBottom: '0.9rem' }}>
+                <div style={{ marginBottom: '0.85rem' }}>
                   {items.map(({ product, quantity }) => (
                     <div key={product.id} className="summary-line">
                       <span>
                         {quantity}× {product.name}
                       </span>
-                      <span>${(product.price * quantity).toFixed(2)}</span>
+                      <span style={{ whiteSpace: 'nowrap' }}>
+                        ${(product.price * quantity).toFixed(2)}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -517,14 +641,14 @@ export function CheckoutModal({
                   </button>
                 </div>
                 {promoFeedback && (
-                  <p style={{ margin: '-0.35rem 0 0.85rem', fontSize: '0.8rem', color: appliedPromo ? 'var(--sage)' : 'var(--cocoa)' }}>
+                  <p style={{ margin: '-0.35rem 0 0.8rem', fontSize: '0.8rem', color: appliedPromo ? 'var(--sage)' : 'var(--cocoa)' }}>
                     {promoFeedback}
                   </p>
                 )}
 
-                <div style={{ marginBottom: '1rem' }}>
+                <div style={{ marginBottom: '0.95rem' }}>
                   <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--espresso)' }}>
-                    Add a morning tip for the bakers
+                    Add a tip for the bakers &amp; kitchen
                   </span>
                   <div className="tip-row">
                     {[0, 2, 4, 6].map((amt) => (
@@ -555,7 +679,7 @@ export function CheckoutModal({
                   <span>{totals.deliveryFee === 0 ? 'Free' : `$${totals.deliveryFee.toFixed(2)}`}</span>
                 </div>
                 <div className="summary-line">
-                  <span>Bakers&apos; tip</span>
+                  <span>Kitchen tip</span>
                   <span>${tip.toFixed(2)}</span>
                 </div>
 
@@ -566,19 +690,41 @@ export function CheckoutModal({
 
                 <button
                   type="submit"
-                  className="btn btn-caramel btn-lg btn-full"
-                  style={{ marginTop: '1.1rem' }}
+                  className="btn btn-caramel btn-lg btn-full checkout-desktop-submit"
+                  style={{ marginTop: '1rem' }}
                 >
                   Place order · ${totals.total.toFixed(2)}
                 </button>
 
-                <p style={{ margin: '0.7rem 0 0', fontSize: '0.78rem', color: 'var(--cocoa)', textAlign: 'center' }}>
+                <p style={{ margin: '0.65rem 0 0', fontSize: '0.78rem', color: 'var(--cocoa)', textAlign: 'center' }}>
                   Sandbox demo checkout — no real card is charged.
                 </p>
               </aside>
             </form>
           )}
         </div>
+
+        {!completedOrder && (
+          <div className="checkout-mobile-sticky-footer">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem', fontSize: '0.86rem' }}>
+              <span style={{ color: 'var(--cocoa)' }}>
+                {items.reduce((s, i) => s + i.quantity, 0)} items ·{' '}
+                {fulfillment === 'pickup' ? 'Counter pickup' : 'Local delivery'}
+              </span>
+              <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: 'var(--espresso)' }}>
+                ${totals.total.toFixed(2)}
+              </strong>
+            </div>
+            <button
+              type="submit"
+              form="tamuvella-checkout-form"
+              className="btn btn-caramel btn-full"
+              style={{ padding: '0.82rem 1rem', borderRadius: '12px' }}
+            >
+              Place order · ${totals.total.toFixed(2)}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

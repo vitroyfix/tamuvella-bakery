@@ -162,9 +162,15 @@ export function AccountModal({
                       <span className="order-status-pill">{order.status}</span>
                     </div>
 
-                    <div style={{ fontSize: '0.88rem', color: 'var(--espresso-dark)', marginBottom: '0.8rem' }}>
+                    <div style={{ fontSize: '0.88rem', color: 'var(--espresso-dark)', marginBottom: '0.55rem' }}>
                       {order.items.map((it) => `${it.quantity}× ${it.name}`).join(', ')}
                     </div>
+
+                    {order.allergyAlerts && order.allergyAlerts.length > 0 && (
+                      <div style={{ fontSize: '0.78rem', color: 'var(--danger)', marginBottom: '0.45rem' }}>
+                        <strong>Allergy alerts:</strong> {order.allergyAlerts.join(', ')}
+                      </div>
+                    )}
 
                     <div
                       style={{

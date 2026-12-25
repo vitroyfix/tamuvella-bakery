@@ -34,7 +34,7 @@ export function Hero({ onOrderCake, onOpenAuth, isSignedIn }: HeroProps) {
           </p>
 
           <p className="hero-mobile-sub">
-            Tap any category below to order cakes, cupcakes, cookies, yogurt &amp; fresh bakes.
+            Cakes, cupcakes, cookies, fresh juices, yogurt, savory pies &amp; allergen filters.
           </p>
 
           <div className="hero-actions desktop-only-flex">

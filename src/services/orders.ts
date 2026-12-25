@@ -129,6 +129,8 @@ export function createOrder(input: {
   pickupSlot?: string;
   deliveryAddress?: string;
   giftNote?: string;
+  allergyAlerts?: string[];
+  kitchenChecklist?: string[];
   promoCode?: string;
   tip: number;
   paymentMethod: PaymentMethod;
@@ -161,6 +163,8 @@ export function createOrder(input: {
     deliveryAddress:
       input.fulfillment === 'delivery' ? input.deliveryAddress?.trim() : undefined,
     giftNote: input.giftNote?.trim() || undefined,
+    allergyAlerts: input.allergyAlerts?.length ? input.allergyAlerts : undefined,
+    kitchenChecklist: input.kitchenChecklist?.length ? input.kitchenChecklist : undefined,
     promoCode: input.promoCode?.trim().toUpperCase() || undefined,
     discount,
     deliveryFee,

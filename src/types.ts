@@ -3,9 +3,14 @@ export type CategoryId =
   | 'cakes'
   | 'cupcakes'
   | 'cookies'
+  | 'drinks'
+  | 'kitchen'
+  | 'savory'
+  | 'donuts'
   | 'pastries'
-  | 'breads'
-  | 'kitchen';
+  | 'breads';
+
+export type AllergenId = 'Wheat' | 'Dairy' | 'Eggs' | 'Tree nuts' | 'Peanuts' | 'Soy';
 
 export interface Product {
   id: string;
@@ -19,7 +24,8 @@ export interface Product {
   image: string;
   featured?: boolean;
   badge?: string;
-  allergens: string[];
+  allergens: AllergenId[];
+  dietaryTags?: string[];
   availableCount: number;
 }
 
@@ -64,6 +70,8 @@ export interface Order {
   pickupSlot?: string;
   deliveryAddress?: string;
   giftNote?: string;
+  allergyAlerts?: string[];
+  kitchenChecklist?: string[];
   promoCode?: string;
   discount: number;
   deliveryFee: number;

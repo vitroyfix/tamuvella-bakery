@@ -25,7 +25,7 @@ export function Header({
         <div className="container oven-banner-inner">
           <div className="oven-status">
             <span className="oven-dot" aria-hidden="true" />
-            <span>Fresh today — Cakes, cupcakes, warm cookies, pastries &amp; chilled kitchen yogurt</span>
+            <span>Fresh today — Cakes, cupcakes, cookies, cold-pressed juices, savory pies &amp; kitchen yogurt</span>
           </div>
           <div className="oven-banner-promo">
             Use code <strong>WARM15</strong> for 15% off your order

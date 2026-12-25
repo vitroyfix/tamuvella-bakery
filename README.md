@@ -27,17 +27,21 @@
 ### Order Confirmation Receipt
 ![Tamuvella Bakery Order Confirmation](screenshots/05-order-confirmation.png)
 
-### Mobile Storefront
-<img src="screenshots/06-mobile-view.png" alt="Tamuvella Bakery Mobile View" width="320" />
+### Mobile Storefront & Full-Fit Mobile Checkout
+<p>
+  <img src="screenshots/06-mobile-view.png" alt="Tamuvella Bakery Mobile Storefront" width="300" />
+  <img src="screenshots/07-mobile-checkout.png" alt="Tamuvella Bakery Mobile Checkout" width="300" />
+</p>
 
 ---
 
 ## Features
 
 - **Brand-First Artisan Design**: Built directly around the Tamuvella Bakery palette — warm buttercream (`#FEF7E6`), caramelized croissant amber (`#D96903`), and roasted espresso (`#562107`) — paired with `Fraunces` display serif and `DM Sans` typography.
-- **Full Bakery & Kitchen Catalog**: Browse **Cakes**, **Cupcakes**, **Cookies**, **Yogurt & Kitchen** (homemade honey-berry yogurt jars, drinking yogurt, cultured butter, fruit jams & granola), **Croissants & Pastries**, and **Breads & Loaves**.
-- **Order-First Mobile Experience**: On phones, customers land directly on horizontal swipeable category filters, search, and a compact 2-column product grid with a sticky bottom checkout bar—no scrolling through long info blocks before reaching items to order.
-- **Bespoke Bakery & Kitchen Photography**: 12 custom editorial photos bundled locally in `public/images/`.
+- **Full Bakery, Juices & Kitchen Catalog (26 items)**: Browse **Cakes**, **Cupcakes**, **Cookies**, **Fresh Juices & Drinks** (cold-pressed mango-passion, hibiscus-ginger-mint, orange-carrot), **Yogurt & Kitchen** (honey-berry yogurt, dairy-free coconut chia yogurt, drinking yogurt, cultured butter, jam & granola), **Savory Bakes & Pies** (chicken mushroom hand pies, spinach feta quiche, rosemary focaccia), **Donuts & Muffins**, **Croissants & Pastries**, and **Breads & Loaves**.
+- **Allergen Filters & Kitchen Prep Checklist**: Filter the menu by **Nut-free**, **Peanut-free**, **Dairy-free**, **Gluten-free**, **Egg-free**, and **Soy-free**, view allergen badges on every card, and flag allergies + packing requests (slice loaves/cakes, no ice in juices, separate hot pies from cold drinks, napkins/cutlery) right in checkout.
+- **Order-First Mobile Experience & Full-Fit Mobile Checkout**: On phones, shoppers land straight on swipeable categories, allergen filters, search, and a 2-column product grid, with a full-screen edge-to-edge mobile checkout sheet and sticky bottom Place Order bar.
+- **Bespoke Bakery & Kitchen Photography**: 15 custom editorial photos bundled locally in `public/images/`.
 - **Customer Login & Account Hub**:
   - Sign in, register a new account (with SHA-256 salted password hashing via Web Crypto API), or try the built-in demo account:
     - **Email:** `amara@tamuvella.com`

@@ -636,6 +636,117 @@ a {
   color: var(--cream);
 }
 
+.menu-tools-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: nowrap;
+}
+
+.allergen-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.54rem 0.92rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--cream-bright);
+  color: var(--espresso);
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.allergen-toggle-btn:hover {
+  background: var(--parchment);
+}
+
+.allergen-toggle-btn.is-active {
+  background: var(--sage-tint);
+  border-color: var(--sage);
+  color: var(--sage);
+}
+
+.allergen-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding: 0.72rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--parchment);
+  border: 1px solid var(--line);
+}
+
+.allergen-bar-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--espresso);
+  white-space: nowrap;
+}
+
+.allergen-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.allergen-chip {
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--cream-bright);
+  color: var(--espresso);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.allergen-chip.is-selected {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #fffdf8;
+}
+
+.allergen-clear {
+  background: none;
+  border: none;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.8rem;
+  color: var(--cocoa);
+  text-decoration: underline;
+}
+
+.product-allergens {
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+}
+
+.allergen-safe-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--sage-tint);
+  color: var(--sage);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.allergen-contains-text {
+  color: var(--cocoa);
+  line-height: 1.35;
+  display: block;
+}
+
+.allergen-contains-text strong {
+  color: var(--espresso);
+}
+
 .search-box {
   position: relative;
   min-width: 240px;
@@ -1359,6 +1470,112 @@ a {
   background: #fff8eb;
 }
 
+.checkout-main-col {
+  min-width: 0;
+}
+
+.allergen-summary-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  background: #fff4e3;
+  border: 1px solid rgba(217, 105, 3, 0.35);
+  color: var(--espresso);
+  font-size: 0.83rem;
+  line-height: 1.4;
+  margin-bottom: 0.85rem;
+}
+
+.allergen-summary-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--caramel);
+}
+
+.allergen-summary-banner.is-safe {
+  background: var(--sage-tint);
+  border-color: rgba(46, 93, 56, 0.3);
+  color: var(--sage);
+}
+
+.allergen-summary-banner.is-safe svg {
+  color: var(--sage);
+}
+
+.checklist-subhead {
+  margin: 0 0 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.checklist-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.48rem;
+  padding: 0.52rem 0.65rem;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  font-size: 0.8rem;
+  line-height: 1.32;
+  color: var(--espresso-dark);
+  cursor: pointer;
+}
+
+.checklist-pill input {
+  margin-top: 2px;
+  accent-color: var(--espresso);
+  flex-shrink: 0;
+}
+
+.checklist-pill.is-checked {
+  border-color: var(--caramel);
+  background: #fff7ea;
+}
+
+.checklist-pill.is-checked.is-allergy {
+  border-color: var(--danger);
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.checklist-pill.is-checked.is-allergy input {
+  accent-color: var(--danger);
+}
+
+.receipt-alert-box {
+  background: var(--danger-tint);
+  color: var(--danger);
+  border-radius: 8px;
+  padding: 0.55rem 0.72rem;
+  font-size: 0.82rem;
+  margin: 0.6rem 0;
+  line-height: 1.4;
+}
+
+.receipt-prep-box {
+  background: var(--parchment);
+  color: var(--espresso);
+  border-radius: 8px;
+  padding: 0.55rem 0.72rem;
+  font-size: 0.82rem;
+  margin: 0.6rem 0;
+  line-height: 1.4;
+}
+
+.checkout-mobile-sticky-footer {
+  display: none;
+}
+
 .summary-box {
   background: var(--parchment);
   border: 1px solid var(--line-strong);
@@ -1366,6 +1583,7 @@ a {
   padding: 1.25rem;
   position: sticky;
   top: 0;
+  min-width: 0;
 }
 
 .summary-line {
@@ -1680,14 +1898,57 @@ a {
 
   .search-box {
     min-width: 0;
-    flex: none;
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  .menu-tools-row {
     width: 100%;
+    min-width: 0;
+  }
+
+  .allergen-toggle-btn {
+    padding: 0.52rem 0.78rem;
+    font-size: 0.82rem;
+  }
+
+  .allergen-bar {
+    padding: 0.6rem 0.7rem;
+    gap: 0.45rem;
+  }
+
+  .allergen-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+
+  .allergen-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .allergen-chip {
+    flex: 0 0 auto;
+    font-size: 0.76rem;
+    padding: 0.3rem 0.65rem;
   }
 
   /* Crisp 2-column mobile product grid for fast browsing & ordering */
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
+  }
+
+  .product-allergens {
+    margin: 0 0 0.45rem;
+    font-size: 0.71rem;
+  }
+
+  .allergen-safe-pill {
+    font-size: 0.68rem;
+    padding: 0.14rem 0.45rem;
   }
 
   .product-media {
@@ -1795,5 +2056,114 @@ a {
     bottom: 4.8rem;
     left: 0.9rem;
     right: 0.9rem;
+  }
+
+  /* Mobile Full-Fit Checkout & Modals (Zero Clipping / Zero Overflow) */
+  .backdrop-center {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-panel,
+  .modal-panel-wide {
+    width: 100%;
+    max-width: 100%;
+    max-height: 94dvh;
+    border-radius: 18px 18px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .checkout-modal-panel {
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+
+  .panel-header {
+    padding: 0.9rem 1rem;
+  }
+
+  .panel-title {
+    font-size: 1.15rem;
+  }
+
+  .panel-body {
+    padding: 0.9rem 0.9rem 1.25rem;
+  }
+
+  .checkout-grid {
+    gap: 0.9rem;
+  }
+
+  .checkout-block {
+    padding: 0.9rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .checkout-block h3 {
+    font-size: 1rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .payment-choice-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .choice-card {
+    padding: 0.65rem 0.6rem;
+    min-width: 0;
+  }
+
+  .choice-card strong {
+    font-size: 0.82rem;
+  }
+
+  .choice-card span {
+    font-size: 0.72rem;
+  }
+
+  .card-meta-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .checklist-grid {
+    grid-template-columns: 1fr;
+    gap: 0.42rem;
+  }
+
+  .summary-box {
+    position: static;
+    padding: 0.95rem;
+  }
+
+  .promo-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.45rem;
+  }
+
+  .promo-row .input {
+    min-width: 0;
+  }
+
+  .checkout-desktop-submit {
+    display: none;
+  }
+
+  .checkout-mobile-sticky-footer {
+    display: block;
+    flex-shrink: 0;
+    padding: 0.75rem 0.95rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    background: var(--cream-bright);
+    border-top: 1px solid var(--line-strong);
   }
 }
