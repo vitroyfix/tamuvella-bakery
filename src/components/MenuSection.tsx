@@ -46,14 +46,14 @@ export function MenuSection({
       <div className="container">
         <div className="section-header">
           <div>
-            <h2 className="section-title">Daily Bakehouse Menu</h2>
-            <p className="section-subtitle">
-              Hand-shaped pastries, stone-hearth sourdough, and curated morning boxes baked in
-              small batches throughout the day.
+            <h2 className="section-title">Bakery &amp; Kitchen Menu</h2>
+            <p className="section-subtitle desktop-only-block">
+              Celebration cakes, cupcakes, warm cookies, homemade yogurt &amp; pantry jars,
+              croissants, and crusty loaves made fresh every day.
             </p>
           </div>
-          <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--cocoa)' }}>
-            Showing {filtered.length} of {products.length} fresh bakes
+          <p className="menu-count-meta" style={{ margin: 0, fontSize: '0.86rem', color: 'var(--cocoa)' }}>
+            {filtered.length} items ready to order
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export function MenuSection({
             <input
               type="search"
               className="search-input"
-              placeholder="Search croissants, cardamom, sourdough..."
+              placeholder="Search cakes, cupcakes, cookies, yogurt..."
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               aria-label="Search bakery menu"

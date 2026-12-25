@@ -1,4 +1,5 @@
-import { Award, MapPin } from 'lucide-react';
+import { Award, Clock, MapPin } from 'lucide-react';
+import { OVEN_SCHEDULE } from '../data/menu';
 import type { User } from '../types';
 
 interface StorySectionProps {
@@ -10,47 +11,79 @@ interface StorySectionProps {
 export function StorySection({ user, onOpenAuth, onOpenAccount }: StorySectionProps) {
   return (
     <>
+      <section id="schedule" className="schedule-band" aria-label="Daily bakery schedule">
+        <div className="container">
+          <div className="schedule-head">
+            <h2>Today&apos;s kitchen &amp; oven schedule</h2>
+            <p>
+              <Clock
+                size={15}
+                style={{ display: 'inline', verticalAlign: '-2px', marginRight: '0.35rem' }}
+              />
+              Pre-order cakes, cookies, pastries, or chilled yogurt for any pickup window.
+            </p>
+          </div>
+
+          <div className="schedule-track">
+            {OVEN_SCHEDULE.map((stop) => (
+              <article
+                key={stop.time}
+                className={`schedule-stop ${stop.warmNow ? 'is-warm' : ''}`}
+              >
+                <div className="schedule-time-row">
+                  <span className="schedule-time">{stop.time}</span>
+                  {stop.warmNow && <span className="warm-pill">Ready now</span>}
+                </div>
+                <div className="schedule-batch">{stop.batch}</div>
+                <div className="schedule-note">{stop.note}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="craft" className="story-section">
         <div className="container story-grid">
           <div className="story-photo-wrap">
             <img
               src="/images/baker-craft.jpg"
-              alt="Baker hands laminating golden butter pastry dough on a flour-dusted oak bench at Tamuvella Bakery"
+              alt="Artisan baker preparing fresh dough in the Tamuvella Bakery kitchen"
             />
           </div>
 
           <div>
             <h2 className="story-title">
-              Baked by hand, folded with heart, never rushed for the shelf.
+              A neighborhood bakery &amp; kitchen stocked for every table.
             </h2>
             <p className="story-body">
-              Tamuvella started as a single deck oven and a mother sourdough starter tended every
-              dawn. The heart hidden inside our croissant emblem is how we shape every morning:
-              cultured high-fat butter, single-origin dark cocoa, freshly cracked green cardamom,
-              and local stone-ground wheat.
+              Tamuvella is more than morning pastries — it&apos;s your everyday bakery and home
+              kitchen counter. Whether you need a birthday layer cake, a box of cupcakes for the
+              office, warm chocolate chunk cookies after school, crusty loaves, or thick homemade
+              yogurt and jams for breakfast, everything is made in small batches with real butter
+              and honest ingredients.
             </p>
 
             <div className="story-pillars">
               <div className="pillar">
-                <h3>Cultured Normandy-style butter</h3>
-                <p>84% butterfat sheets folded by hand for crisp edges and a melting honeycomb center.</p>
+                <h3>Celebration Cakes &amp; Cupcakes</h3>
+                <p>Frosted fresh daily with real vanilla bean buttercream, dark cocoa ganache, and ripe fruit.</p>
               </div>
               <div className="pillar">
-                <h3>36-hour wild sourdough</h3>
-                <p>Naturally leavened loaves with zero commercial yeast, baked on volcanic hearth stone.</p>
+                <h3>Cookies &amp; Flaky Pastries</h3>
+                <p>Warm brown-butter cookies, hand-laminated croissants, and spiced cardamom brioche rolls.</p>
               </div>
               <div className="pillar">
-                <h3>Small-batch warm pulls</h3>
-                <p>Five timed bakes between 6:30 AM and 12:30 PM so afternoon visitors still catch warm bread.</p>
+                <h3>Homemade Yogurt &amp; Pantry</h3>
+                <p>Slow-cultured creamy Greek-style yogurt, drinking yogurt, fruit jams, and toasted granola.</p>
               </div>
               <div className="pillar">
-                <h3>Keepsake wax-lined boxes</h3>
-                <p>Packed in unbleached kraft boxes with personalized gift notes for tables and studios.</p>
+                <h3>Fresh Breads &amp; Loaves</h3>
+                <p>Naturally fermented country sourdough and herb-roasted loaves baked on hot hearth stone.</p>
               </div>
             </div>
 
             <a href="#menu" className="btn btn-caramel btn-lg">
-              Build your pastry box
+              Start your order
             </a>
           </div>
         </div>
@@ -61,12 +94,12 @@ export function StorySection({ user, onOpenAuth, onOpenAccount }: StorySectionPr
           <div className="visit-card">
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', color: 'var(--caramel)', fontWeight: 600, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
               <MapPin size={16} />
-              <span>The Bakehouse Counter</span>
+              <span>The Bakery &amp; Kitchen Counter</span>
             </div>
-            <h2>Stop by for a warm croissant and espresso</h2>
+            <h2>Stop by for fresh cakes, cookies &amp; kitchen jars</h2>
             <p style={{ color: 'var(--cocoa)', margin: 0, maxWidth: '50ch' }}>
-              Order online to skip the morning line, or sit by the sunlit oak counter while the
-              second sourdough pull comes off the stone.
+              Order online to skip the counter line, pick up a celebration cake, or stock up on
+              homemade yogurt, granola, and warm loaves for the week.
             </p>
 
             <div className="visit-details">
@@ -76,14 +109,14 @@ export function StorySection({ user, onOpenAuth, onOpenAccount }: StorySectionPr
               </div>
               <div className="visit-item">
                 <strong>Hours</strong>
-                <span>Tue – Sun, 6:30 AM – 4:00 PM (Mon resting dough)</span>
+                <span>Tue – Sun, 6:30 AM – 5:00 PM (Mon kitchen prep)</span>
               </div>
               <div className="visit-item">
                 <strong>Pre-order Pickup</strong>
                 <span>Express window at the left counter</span>
               </div>
               <div className="visit-item">
-                <strong>Catering &amp; Custom Boxes</strong>
+                <strong>Custom Cakes &amp; Catering</strong>
                 <span>hello@tamuvella.com · +1 (555) 234-8900</span>
               </div>
             </div>
@@ -95,10 +128,10 @@ export function StorySection({ user, onOpenAuth, onOpenAccount }: StorySectionPr
                 <Award size={17} />
                 <span>Tamuvella Crumb Rewards</span>
               </div>
-              <h2>Earn warm pastries on every order</h2>
+              <h2>Earn free treats on every bakery &amp; kitchen order</h2>
               <p style={{ color: 'var(--cocoa)', margin: '0 0 1.25rem' }}>
-                Sign in or create a free bakehouse account to save your delivery address, view past
-                receipts, reorder in one click, and earn 1 Crumb Point per dollar spent. New members
+                Sign in or create a free account to save your delivery address, view past receipts,
+                reorder favorites in one tap, and earn 1 Crumb Point per dollar spent. New members
                 start with 50 welcome points.
               </p>
             </div>

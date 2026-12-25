@@ -38,6 +38,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
   background-color: var(--cream);
   color: var(--espresso-dark);
   font-family: var(--font-body);
@@ -47,7 +48,8 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  overflow-x: hidden;
+  width: 100%;
+  overflow-x: clip;
   background-color: var(--cream);
   background-image:
     radial-gradient(circle at 14% 8%, rgba(217, 105, 3, 0.06), transparent 40%),
@@ -1490,6 +1492,14 @@ a {
   animation: modalPop 220ms var(--ease-out);
 }
 
+.hero-mobile-sub {
+  display: none;
+}
+
+.mobile-cart-bar {
+  display: none;
+}
+
 /* --- Animations --- */
 @keyframes heroRise {
   from {
@@ -1566,24 +1576,27 @@ a {
 
 @media (max-width: 680px) {
   .container {
-    width: calc(100% - 1.75rem);
+    width: calc(100% - 1.5rem);
   }
 
   .main-nav,
   .brand-wording,
   .account-pts-label,
-  .cart-text-label {
-    display: none;
+  .cart-text-label,
+  .desktop-only-block,
+  .desktop-only-flex,
+  .desktop-only-grid {
+    display: none !important;
   }
 
   .header-inner {
-    height: 66px;
+    height: 60px;
     gap: 0.75rem;
   }
 
   .brand-mark {
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
   }
 
   .account-chip {
@@ -1591,7 +1604,160 @@ a {
     font-size: 0.84rem;
   }
 
-  .product-grid,
+  /* Compact order-first mobile hero so products appear right on screen 1 */
+  .hero-section {
+    padding: 0.75rem 0 0.35rem;
+    border-bottom: none;
+  }
+
+  .hero-grid {
+    gap: 0;
+  }
+
+  .hero-title {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin: 0 0 0.2rem;
+  }
+
+  .hero-mobile-sub {
+    display: block;
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--cocoa);
+    line-height: 1.35;
+  }
+
+  /* Tight menu header & single-row swipeable categories */
+  .menu-section {
+    padding: 0.35rem 0 3rem;
+  }
+
+  .section-header {
+    margin-bottom: 0.6rem;
+    gap: 0.35rem;
+    align-items: baseline;
+  }
+
+  .section-title {
+    font-size: 1.24rem;
+    margin: 0;
+  }
+
+  .menu-controls {
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.7rem;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .category-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    gap: 0.4rem;
+  }
+
+  .category-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-tab {
+    flex: 0 0 auto;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.83rem;
+  }
+
+  .search-box {
+    min-width: 0;
+    flex: none;
+    width: 100%;
+  }
+
+  /* Crisp 2-column mobile product grid for fast browsing & ordering */
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .product-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .product-badge {
+    left: 0.45rem;
+    top: 0.45rem;
+    padding: 0.16rem 0.48rem;
+    font-size: 0.68rem;
+  }
+
+  .favorite-btn {
+    right: 0.45rem;
+    top: 0.45rem;
+    width: 28px;
+    height: 28px;
+  }
+
+  .product-body {
+    padding: 0.72rem 0.75rem 0.8rem;
+  }
+
+  .product-top {
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .product-name {
+    font-size: 0.94rem;
+    line-height: 1.22;
+  }
+
+  .product-price {
+    font-size: 0.94rem;
+  }
+
+  .product-unit {
+    font-size: 0.74rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .product-desc {
+    font-size: 0.78rem;
+    line-height: 1.38;
+    margin: 0 0 0.55rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .product-notes,
+  .product-bake-time {
+    display: none;
+  }
+
+  .product-footer {
+    padding-top: 0.55rem;
+    justify-content: stretch;
+  }
+
+  .product-footer .btn,
+  .product-footer .qty-stepper {
+    width: 100%;
+    justify-content: center;
+  }
+
   .schedule-track,
   .hero-facts,
   .form-row-2,
@@ -1602,7 +1768,32 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .hero-photo-frame {
-    border-radius: 40px 40px 18px 18px;
+  .has-mobile-cart-bar {
+    padding-bottom: 5rem;
+  }
+
+  .mobile-cart-bar {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    padding: 0.7rem 0.9rem;
+    background: rgba(254, 247, 230, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .mobile-cart-bar-btn {
+    justify-content: space-between;
+    padding: 0.82rem 1.15rem;
+    border-radius: 14px;
+  }
+
+  .toast {
+    bottom: 4.8rem;
+    left: 0.9rem;
+    right: 0.9rem;
   }
 }

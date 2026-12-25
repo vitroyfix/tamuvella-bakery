@@ -21,14 +21,14 @@ export function Header({
 
   return (
     <>
-      <div className="oven-banner">
+      <div className="oven-banner desktop-only-block">
         <div className="container oven-banner-inner">
           <div className="oven-status">
             <span className="oven-dot" aria-hidden="true" />
-            <span>Deck ovens warm now — First croissant &amp; cardamom brioche pull on the counter</span>
+            <span>Fresh today — Cakes, cupcakes, warm cookies, pastries &amp; chilled kitchen yogurt</span>
           </div>
           <div className="oven-banner-promo">
-            Use code <strong>WARM15</strong> for 15% off morning boxes
+            Use code <strong>WARM15</strong> for 15% off your order
           </div>
         </div>
       </div>
@@ -39,7 +39,7 @@ export function Header({
             <img src="/logo.svg" alt="Tamuvella Bakery logo" className="brand-mark" />
             <span className="brand-wording">
               <span className="brand-name">Tamuvella</span>
-              <span className="brand-sub">Small-batch bakehouse</span>
+              <span className="brand-sub">Bakery &amp; Fresh Kitchen</span>
             </span>
           </a>
 

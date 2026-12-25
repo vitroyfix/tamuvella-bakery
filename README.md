@@ -5,7 +5,7 @@
 <h1 align="center">Tamuvella Bakery</h1>
 
 <p align="center">
-  Small-batch artisan bakery storefront with customer accounts, Crumb Rewards, interactive pastry box cart, and full pickup &amp; delivery checkout.
+  Neighborhood bakery &amp; fresh kitchen storefront — celebration cakes, cupcakes, warm cookies, flaky pastries, hearth breads, and homemade yogurt &amp; kitchen pantry favorites, with customer accounts, Crumb Rewards, and mobile-first checkout.
 </p>
 
 ---
@@ -35,8 +35,9 @@
 ## Features
 
 - **Brand-First Artisan Design**: Built directly around the Tamuvella Bakery palette — warm buttercream (`#FEF7E6`), caramelized croissant amber (`#D96903`), and roasted espresso (`#562107`) — paired with `Fraunces` display serif and `DM Sans` typography.
-- **Bespoke Bakery Photography**: Custom-generated editorial food photography bundled locally in `public/images/` across croissants, hearth sourdough, cardamom brioche, espresso ganache tarts, and morning pastry boxes.
-- **Interactive Menu & Search**: Filter by category (`Croissants & Viennoiserie`, `Hearth Sourdough`, `Brioche & Morning Buns`, `Tarts & Patisserie`, `Morning Boxes`), live search by flavor or tasting notes, favorite items, and adjust box quantities inline.
+- **Full Bakery & Kitchen Catalog**: Browse **Cakes**, **Cupcakes**, **Cookies**, **Yogurt & Kitchen** (homemade honey-berry yogurt jars, drinking yogurt, cultured butter, fruit jams & granola), **Croissants & Pastries**, and **Breads & Loaves**.
+- **Order-First Mobile Experience**: On phones, customers land directly on horizontal swipeable category filters, search, and a compact 2-column product grid with a sticky bottom checkout bar—no scrolling through long info blocks before reaching items to order.
+- **Bespoke Bakery & Kitchen Photography**: 12 custom editorial photos bundled locally in `public/images/`.
 - **Customer Login & Account Hub**:
   - Sign in, register a new account (with SHA-256 salted password hashing via Web Crypto API), or try the built-in demo account:
     - **Email:** `amara@tamuvella.com`

@@ -1,10 +1,11 @@
 export type CategoryId =
   | 'all'
-  | 'croissants'
-  | 'sourdough'
-  | 'brioche'
-  | 'tarts'
-  | 'boxes';
+  | 'cakes'
+  | 'cupcakes'
+  | 'cookies'
+  | 'pastries'
+  | 'breads'
+  | 'kitchen';
 
 export interface Product {
   id: string;
@@ -72,7 +73,7 @@ export interface Order {
   paymentMethod: PaymentMethod;
   paymentSummary: string;
   pointsEarned: number;
-  status: 'Confirmed — In the oven queue' | 'Ready for pickup' | 'Completed';
+  status: 'Confirmed — Preparing your order' | 'Ready for pickup' | 'Completed';
   createdAt: string;
 }
 

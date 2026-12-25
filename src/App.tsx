@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, ShoppingBag } from 'lucide-react';
 import { PRODUCTS } from './data/menu';
 import {
   ensureDemoAccount,
@@ -105,8 +105,8 @@ export function App() {
     setCart((prev) => prev.filter((item) => item.product.id !== productId));
   };
 
-  const handleOrderBoxShortcut = () => {
-    const box = PRODUCTS.find((p) => p.id === 'tamuvella-morning-box');
+  const handleOrderCupcakesShortcut = () => {
+    const box = PRODUCTS.find((p) => p.id === 'assorted-cupcakes-box');
     if (box) {
       addToCart(box);
       setCartOpen(true);
@@ -173,6 +173,7 @@ export function App() {
   };
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const cartSubtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
 
   return (
     <>
@@ -184,9 +185,9 @@ export function App() {
         onOpenAccount={() => setAccountOpen(true)}
       />
 
-      <main>
+      <main className={cartCount > 0 ? 'has-mobile-cart-bar' : undefined}>
         <Hero
-          onOrderBox={handleOrderBoxShortcut}
+          onOrderCake={handleOrderCupcakesShortcut}
           onOpenAuth={() => setAuthOpen(true)}
           isSignedIn={Boolean(user)}
         />
@@ -224,10 +225,10 @@ export function App() {
                   display: 'block',
                 }}
               >
-                Tamuvella Bakery
+                Tamuvella Bakery &amp; Kitchen
               </strong>
               <span className="footer-meta">
-                Small-batch viennoiserie, hearth sourdough &amp; celebration tarts
+                Cakes, cupcakes, cookies, breads, pastries &amp; fresh homemade yogurt
               </span>
             </div>
           </div>
@@ -274,6 +275,22 @@ export function App() {
         onOpenAuth={() => setAuthOpen(true)}
         onOrderComplete={handleOrderComplete}
       />
+
+      {cartCount > 0 && !cartOpen && !checkoutOpen && (
+        <div className="mobile-cart-bar">
+          <button
+            type="button"
+            className="btn btn-caramel btn-full mobile-cart-bar-btn"
+            onClick={() => setCartOpen(true)}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+              <ShoppingBag size={17} />
+              View order ({cartCount} {cartCount === 1 ? 'item' : 'items'})
+            </span>
+            <strong>${cartSubtotal.toFixed(2)}</strong>
+          </button>
+        </div>
+      )}
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">
