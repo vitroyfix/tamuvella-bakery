@@ -1,0 +1,241 @@
+import type { CategoryId, OvenBatch, Product } from '../types';
+
+export const CATEGORIES: { id: CategoryId; label: string }[] = [
+  { id: 'all', label: 'All Bakes' },
+  { id: 'croissants', label: 'Croissants & Viennoiserie' },
+  { id: 'sourdough', label: 'Hearth Sourdough' },
+  { id: 'brioche', label: 'Brioche & Morning Buns' },
+  { id: 'tarts', label: 'Tarts & Patisserie' },
+  { id: 'boxes', label: 'Morning Boxes' },
+];
+
+export const PRODUCTS: Product[] = [
+  {
+    id: 'heart-butter-croissant',
+    name: 'Signature Butter Croissant',
+    category: 'croissants',
+    price: 4.8,
+    unit: 'Single pastry',
+    description:
+      '72-hour cold-fermented dough hand-laminated with cultured Normandy-style butter for a crackling amber shell and delicate honeycomb crumb.',
+    tastingNotes: 'Toasted hazelnut butter, flaky sea-salt finish',
+    bakeTime: '6:30 AM & 9:30 AM',
+    image: '/images/croissant-signature.jpg',
+    featured: true,
+    badge: 'House signature',
+    allergens: ['Wheat', 'Dairy', 'Eggs'],
+    availableCount: 18,
+  },
+  {
+    id: 'country-sourdough-boule',
+    name: 'Heritage Country Sourdough',
+    category: 'sourdough',
+    price: 9.5,
+    unit: '850g hearth boule',
+    description:
+      'Stone-milled organic wheat and whole dark rye fermented for 36 hours on our mother starter, baked directly on volcanic stone for a singing crust.',
+    tastingNotes: 'Gentle yoghurt tang, toasted malt, custardy crumb',
+    bakeTime: '7:30 AM & 12:30 PM',
+    image: '/images/sourdough-loaf.jpg',
+    featured: true,
+    badge: '36h wild ferment',
+    allergens: ['Wheat'],
+    availableCount: 11,
+  },
+  {
+    id: 'cardamom-brioche-roll',
+    name: 'Brown-Butter Cardamom Brioche',
+    category: 'brioche',
+    price: 5.6,
+    unit: 'Warm skillet roll',
+    description:
+      'Tender egg-rich brioche swirled with freshly cracked green cardamom, dark Muscovado sugar, and a thin ribbon of Madagascar vanilla bean glaze.',
+    tastingNotes: 'Aromatic cardamom, warm brown sugar, soft crumb',
+    bakeTime: '7:15 AM & 11:00 AM',
+    image: '/images/cinnamon-brioche.jpg',
+    featured: true,
+    badge: 'Warm from skillet',
+    allergens: ['Wheat', 'Dairy', 'Eggs'],
+    availableCount: 16,
+  },
+  {
+    id: 'espresso-ganache-tart',
+    name: 'Espresso Chocolate Ganache Tart',
+    category: 'tarts',
+    price: 7.5,
+    unit: 'Individual tart',
+    description:
+      'Crisp dark-cocoa sablé crust filled with satin-smooth espresso ganache, finished with toasted Piedmont hazelnuts and Maldon sea salt flakes.',
+    tastingNotes: 'Velvety espresso roast, bittersweet chocolate',
+    bakeTime: '9:00 AM',
+    image: '/images/chocolate-tart.jpg',
+    featured: true,
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Tree nuts'],
+    availableCount: 8,
+  },
+  {
+    id: 'tamuvella-morning-box',
+    name: 'The Tamuvella Morning Box',
+    category: 'boxes',
+    price: 28.0,
+    unit: '6 assorted pastries',
+    description:
+      'Our keepsake wax-lined pastry box packed with two Signature Butter Croissants, two Dark Cocoa Pain au Chocolat, one Almond Croissant, and one Cardamom Brioche.',
+    tastingNotes: 'Curated tasting of our 7:00 AM deck-oven bake',
+    bakeTime: 'Ready from 7:00 AM',
+    image: '/images/pastry-box.jpg',
+    featured: true,
+    badge: 'Best value',
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Tree nuts'],
+    availableCount: 12,
+  },
+  {
+    id: 'valrhona-pain-au-chocolat',
+    name: 'Dark Cocoa Pain au Chocolat',
+    category: 'croissants',
+    price: 5.4,
+    unit: 'Single pastry',
+    description:
+      'Crisp twenty-seven-layer croissant pastry wrapped around twin batons of 70% dark single-origin chocolate that stay molten out of the deck oven.',
+    tastingNotes: 'Roasted cacao nibs, caramelized butter',
+    bakeTime: '6:45 AM & 10:00 AM',
+    image: '/images/pain-au-chocolat.jpg',
+    featured: true,
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Soy'],
+    availableCount: 14,
+  },
+  {
+    id: 'cultured-butter-jam',
+    name: 'Whipped Cultured Butter & Apricot Jam',
+    category: 'sourdough',
+    price: 8.0,
+    unit: 'Two 110g jars',
+    description:
+      'House-cultured sea-salt butter paired with our slow-simmered charred apricot and vanilla bean preserve — crafted to accompany warm hearth bread.',
+    tastingNotes: 'Bright stone fruit, creamy lactic richness',
+    bakeTime: 'Available all day',
+    image: '/images/hero-bakehouse.jpg',
+    allergens: ['Dairy'],
+    availableCount: 20,
+  },
+  {
+    id: 'twice-baked-almond',
+    name: 'Twice-Baked Almond Croissant',
+    category: 'croissants',
+    price: 6.2,
+    unit: 'Single pastry',
+    description:
+      'Brushed with warm orange-blossom syrup, filled generously with roasted almond frangipane, and baked a second time beneath toasted flaked almonds.',
+    tastingNotes: 'Sweet marzipan, citrus blossom, browned butter',
+    bakeTime: '7:00 AM',
+    image: '/images/pain-au-chocolat.jpg',
+    badge: 'Morning favorite',
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Tree nuts'],
+    availableCount: 9,
+  },
+  {
+    id: 'rosemary-garlic-batard',
+    name: 'Confit Garlic & Rosemary Batard',
+    category: 'sourdough',
+    price: 10.8,
+    unit: '800g loaf',
+    description:
+      'Slow-roasted whole garlic cloves, olive oil, and fresh garden rosemary folded by hand into our naturally leavened country sourdough dough.',
+    tastingNotes: 'Sweet roasted garlic, piney herb aroma',
+    bakeTime: '8:00 AM',
+    image: '/images/sourdough-loaf.jpg',
+    allergens: ['Wheat'],
+    availableCount: 7,
+  },
+  {
+    id: 'cinnamon-pecan-bun',
+    name: 'Cinnamon Pecan Morning Bun',
+    category: 'brioche',
+    price: 5.9,
+    unit: 'Single spiral',
+    description:
+      'Croissant-brioche dough coiled with Ceylon cinnamon butter, toasted salted pecans, and caramelized sticky bottoms baked in cast-iron rings.',
+    tastingNotes: 'Caramelized pecan, warm spice, crisp edges',
+    bakeTime: '7:15 AM',
+    image: '/images/cinnamon-brioche.jpg',
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Tree nuts'],
+    availableCount: 10,
+  },
+  {
+    id: 'honey-fig-galette',
+    name: 'Caramelized Honey & Fig Galette',
+    category: 'tarts',
+    price: 6.8,
+    unit: 'Individual galette',
+    description:
+      'Hand-crimped buckwheat butter pastry cradling roasted orchard figs, wildflower honey, and lightly whipped cultured mascarpone.',
+    tastingNotes: 'Jammy fig, floral honey, nutty buckwheat',
+    bakeTime: '9:15 AM',
+    image: '/images/chocolate-tart.jpg',
+    badge: 'Seasonal',
+    allergens: ['Wheat', 'Dairy', 'Eggs'],
+    availableCount: 6,
+  },
+  {
+    id: 'weekend-brunch-box',
+    name: 'Table for Six Brunch Box',
+    category: 'boxes',
+    price: 52.0,
+    unit: '12 pastries + cultured butter',
+    description:
+      'A generous twelve-piece morning spread of croissants, brioche rolls, seasonal galettes, and a pot of whipped sea-salt butter for family tables and studio meetings.',
+    tastingNotes: 'Full bakehouse assortment wrapped in kraft twine',
+    bakeTime: 'Ready from 7:30 AM',
+    image: '/images/pastry-box.jpg',
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Tree nuts'],
+    availableCount: 5,
+  },
+];
+
+export const OVEN_SCHEDULE: OvenBatch[] = [
+  {
+    time: '6:30 AM',
+    batch: 'First Viennoiserie Pull',
+    note: 'Signature butter croissants & dark cocoa pain au chocolat',
+    warmNow: true,
+  },
+  {
+    time: '7:15 AM',
+    batch: 'Skillet Brioche & Morning Buns',
+    note: 'Cardamom rolls glazed warm, toasted pecan spirals',
+    warmNow: true,
+  },
+  {
+    time: '7:30 AM',
+    batch: 'Stone-Hearth Sourdough',
+    note: 'Country boules and confit garlic rosemary batards',
+  },
+  {
+    time: '9:00 AM',
+    batch: 'Patisserie & Seasonal Tarts',
+    note: 'Espresso ganache tarts & honey fig galettes',
+  },
+  {
+    time: '12:30 PM',
+    batch: 'Afternoon Hearth Bake',
+    note: 'Second wave of warm country loaves for dinner tables',
+  },
+];
+
+export const PICKUP_SLOTS = [
+  'Today, 8:00 AM – 8:30 AM (Warm batch)',
+  'Today, 9:30 AM – 10:00 AM (Second pull)',
+  'Today, 11:30 AM – 12:00 PM',
+  'Today, 1:00 PM – 2:00 PM (Afternoon loaves)',
+  'Tomorrow, 7:00 AM – 7:30 AM (First oven)',
+  'Tomorrow, 8:30 AM – 9:00 AM',
+];
+
+export const PROMO_CODES: Record<
+  string,
+  { type: 'percent' | 'fixed'; value: number; label: string }
+> = {
+  WARM15: { type: 'percent', value: 15, label: '15% off warm bakehouse order' },
+  FIRSTBAKE: { type: 'fixed', value: 5, label: '$5 off your first pastry box' },
+  TAMU10: { type: 'percent', value: 10, label: '10% member welcome savings' },
+};
